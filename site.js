@@ -96,15 +96,43 @@
     });
     var play = document.querySelector('.play-btn');
     if (play) {
-      var bar = document.querySelector('.player .scrub i'), pct = 34, timer = null;
-      var icon = play.innerHTML;
-      play.addEventListener('click', function () {
-        if (timer) { clearInterval(timer); timer = null; play.innerHTML = icon; toast('Paused (sample player)'); return; }
-        play.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>';
-        toast('Playing (sample player, no real video)');
-        timer = setInterval(function () { pct = pct >= 100 ? 0 : pct + 1; if (bar) bar.style.width = pct + '%'; }, 300);
-      });
+      var bar = document.getElementById('seekBar'), cur = document.getElementById('curT');
+      var mini = document.getElementById('miniPlay'), pct = 34, timer = null, speed = 1;
+      var pi = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>';
+      var pa = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>';
+      var stage = document.querySelector('.player .stage');
+      function paint() {
+        if (bar) bar.style.width = pct + '%';
+        var s = Math.round(24 * 60 * pct / 100);
+        if (cur) cur.textContent = ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + (s % 60)).slice(-2);
+      }
+      function toggle() {
+        if (timer) { clearInterval(timer); timer = null; play.innerHTML = pi; if (mini) mini.innerHTML = pi; if (stage) stage.style.opacity = 1; return; }
+        play.innerHTML = pa; if (mini) mini.innerHTML = pa; if (stage) stage.style.opacity = .35;
+        timer = setInterval(function () { pct = pct >= 100 ? 0 : pct + 0.4 * speed; paint(); }, 250);
+      }
+      play.addEventListener('click', toggle);
+      if (mini) mini.addEventListener('click', toggle);
+      var seek = document.querySelector('.controls .seek');
+      if (seek) seek.addEventListener('click', function (e) { var r = seek.getBoundingClientRect(); pct = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)); paint(); });
+      var sp = document.getElementById('speedBtn');
+      if (sp) sp.addEventListener('click', function () { var o = [1, 1.25, 1.5, 2]; speed = o[(o.indexOf(speed) + 1) % o.length]; sp.textContent = speed + 'x'; });
+      var cc = document.getElementById('ccBtn');
+      if (cc) cc.addEventListener('click', function () { cc.classList.toggle('on'); var c = document.querySelector('.player .caption'); if (c) c.style.display = cc.classList.contains('on') ? 'none' : ''; });
+      var fs = document.getElementById('fsBtn');
+      if (fs) fs.addEventListener('click', function () { var p = document.querySelector('.player'); if (p.requestFullscreen) p.requestFullscreen(); });
+      paint();
     }
+  }
+  function initTeachers() {
+    var tb = document.querySelectorAll('[data-teacher]');
+    tb.forEach(function (b) {
+      b.addEventListener('click', function () {
+        tb.forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        document.querySelectorAll('[data-tpanel]').forEach(function (p) { p.hidden = p.getAttribute('data-tpanel') !== b.getAttribute('data-teacher'); });
+      });
+    });
   }
 
   /* ---------- quiz engine ---------- */
@@ -197,6 +225,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initPreviewButtons();
+    initTeachers();
     markActive();
     initLogin();
     initTabs();
