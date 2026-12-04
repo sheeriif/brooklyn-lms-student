@@ -1,0 +1,180 @@
+/* Brooklyn Business School — Student LMS (preview build, sample data only) */
+(function () {
+  'use strict';
+
+  /* ---------- shared nav highlight ---------- */
+  function markActive() {
+    var here = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      var targets = (a.getAttribute('data-nav') || '').split(',');
+      if (targets.indexOf(here) !== -1) a.classList.add('active');
+    });
+  }
+
+  /* ---------- sign-in (preview) ---------- */
+  function initLogin() {
+    var form = document.getElementById('signin');
+    if (!form) return;
+    var note = document.getElementById('previewNote');
+    var say = function (msg) {
+      if (!note) return;
+      note.textContent = msg;
+      note.classList.add('show');
+    };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var num = (document.getElementById('studentNumber') || {}).value || '';
+      var pw = (document.getElementById('password') || {}).value || '';
+      if (!num.trim()) return say('Enter your student number to continue.');
+      if (!pw.trim()) return say('Enter your password to continue.');
+      say('Preview build: sign-in is not connected yet. In the next build this will check your student number and password against the school portal and open your courses.');
+    });
+    var g = document.getElementById('googleBtn');
+    if (g) g.addEventListener('click', function () {
+      say('Preview build: the Google button is not connected yet. It will accept the Google account registered with the school.');
+    });
+  }
+
+  /* ---------- lecture tabs ---------- */
+  function initTabs() {
+    var tabs = document.querySelectorAll('[data-tab]');
+    if (!tabs.length) return;
+    tabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        tabs.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        document.querySelectorAll('[data-panel]').forEach(function (p) {
+          p.hidden = p.getAttribute('data-panel') !== btn.getAttribute('data-tab');
+        });
+      });
+    });
+  }
+
+  /* ---------- study assistant demo ---------- */
+  function initAssistant() {
+    var form = document.getElementById('askForm');
+    if (!form) return;
+    var thread = document.getElementById('thread');
+    var input = document.getElementById('askInput');
+    var replies = [
+      'From Lecture 2, around 14:20: the five forces are used as a structure for industry attractiveness, not as a checklist of competitors.',
+      'The lecture notes summarise this in the Week 2 handout, page 3: substitute pressure rises when switching costs are low.',
+      'In this preview the assistant answers with sample text. The real build answers only from the lecture transcript and slides.'
+    ];
+    var i = 0;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = (input.value || '').trim();
+      if (!q) return;
+      var mine = document.createElement('div');
+      mine.className = 'bubble me';
+      mine.textContent = q;
+      thread.appendChild(mine);
+      input.value = '';
+      setTimeout(function () {
+        var r = document.createElement('div');
+        r.className = 'bubble';
+        r.textContent = replies[i % replies.length];
+        i += 1;
+        thread.appendChild(r);
+        thread.scrollTop = thread.scrollHeight;
+      }, 420);
+    });
+  }
+
+  /* ---------- quiz engine ---------- */
+  function initQuiz() {
+    var root = document.getElementById('quiz');
+    if (!root) return;
+    var data;
+    try { data = JSON.parse(document.getElementById('quizData').textContent); } catch (e) { return; }
+
+    var idx = 0, score = 0, answered = false;
+    var qnum = document.getElementById('qnum');
+    var dots = document.getElementById('dots');
+    var qtext = document.getElementById('qtext');
+    var opts = document.getElementById('opts');
+    var fb = document.getElementById('feedback');
+    var next = document.getElementById('nextBtn');
+    var body = document.getElementById('quizBody');
+    var result = document.getElementById('quizResult');
+
+    function renderDots() {
+      dots.innerHTML = '';
+      data.questions.forEach(function (_, i) {
+        var d = document.createElement('span');
+        d.className = 'dot' + (i < idx ? ' done' : i === idx ? ' now' : '');
+        dots.appendChild(d);
+      });
+    }
+
+    function render() {
+      answered = false;
+      var q = data.questions[idx];
+      qnum.textContent = 'Question ' + (idx + 1) + ' of ' + data.questions.length;
+      qtext.textContent = q.q;
+      fb.className = 'feedback';
+      fb.hidden = true;
+      fb.innerHTML = '';
+      next.hidden = true;
+      opts.innerHTML = '';
+      q.options.forEach(function (text, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt';
+        b.innerHTML = '<span class="key">' + 'ABCD'[i] + '</span><span>' + text + '</span>';
+        b.addEventListener('click', function () { choose(i, b); });
+        opts.appendChild(b);
+      });
+      renderDots();
+    }
+
+    function choose(i, btn) {
+      if (answered) return;
+      answered = true;
+      var q = data.questions[idx];
+      var right = i === q.answer;
+      if (right) score += 1;
+      Array.prototype.forEach.call(opts.children, function (el, n) {
+        el.disabled = true;
+        if (n === q.answer) el.classList.add('correct');
+        else if (n === i) el.classList.add('wrong');
+      });
+      fb.hidden = false;
+      fb.className = 'feedback ' + (right ? 'ok' : 'no');
+      fb.innerHTML = '<b>' + (right ? 'Correct' : 'Not quite') + '</b>' + q.explain;
+      next.hidden = false;
+      next.textContent = idx === data.questions.length - 1 ? 'See score' : 'Next question';
+    }
+
+    next.addEventListener('click', function () {
+      if (idx === data.questions.length - 1) {
+        body.hidden = true;
+        result.hidden = false;
+        var pct = Math.round((score / data.questions.length) * 100);
+        document.getElementById('scoreBig').textContent = score + '/' + data.questions.length;
+        document.getElementById('scoreSub').textContent = pct + '% · ' + (pct >= 80 ? 'Strong pass' : pct >= 60 ? 'Pass' : 'Review the lecture and retry');
+      } else {
+        idx += 1;
+        render();
+      }
+    });
+
+    var regen = document.getElementById('regenBtn');
+    if (regen) regen.addEventListener('click', function () {
+      idx = 0; score = 0;
+      body.hidden = false; result.hidden = true;
+      render();
+    });
+
+    render();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    markActive();
+    initLogin();
+    initTabs();
+    initAssistant();
+    initQuiz();
+  });
+})();
