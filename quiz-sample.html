@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample quiz · Strategic Management</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">B</span>
+      <span class="brand-name">Brooklyn Business School<span>Student Learning</span></span>
+    </div>
+    <nav class="nav">
+      <div class="nav-label">Learning</div>
+      <a href="courses.html" data-nav="courses.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 4v16"/></svg>
+        My Courses
+      </a>
+      <a href="lecture.html" data-nav="lecture.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5l4.5 2.5L10 13.5z"/><path d="M8 20h8"/></svg>
+        Lecture Player
+      </a>
+      <a href="quiz.html" data-nav="quiz.html,quiz-sample.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.1 4.6 5 .6-3.7 3.4 1 4.9L12 14l-4.4 2.5 1-4.9L4.9 8.2l5-.6z"/></svg>
+        AI Quiz Studio
+      </a>
+      <a href="progress.html" data-nav="progress.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg>
+        Progress &amp; Certificates
+      </a>
+      <div class="nav-label">Account</div>
+      <a href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></svg>
+        Sign out
+      </a>
+    </nav>
+    <div class="sidebar-foot">
+      <span class="avatar">NA</span>
+      <span>
+        <span class="who">Nadia Al-Mansoor</span>
+        <span class="meta">MBA · Cohort 27</span>
+      </span>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="mobile-top">
+      <span class="brand-mark">B</span>
+      <span class="brand-name">Brooklyn Business School<span>Student Learning</span></span>
+    </div>
+    <header class="topbar">
+      <div class="crumbs"><a href="courses.html">Strategic Management</a><span class="sep">/</span><strong>Sample quiz</strong></div>
+      <div class="topbar-actions"><span class="chip">STRAT-601</span></div>
+    </header>
+
+    <div class="content">
+      <div class="quiz-wrap">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Porter's Five Forces · sample quiz</h1>
+            <p class="page-sub">Five questions from the Strategic Management module. Same format as the graded quizzes.</p>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <div id="quiz">
+            <div id="quizBody">
+              <div class="quiz-top">
+                <span class="qnum" id="qnum">Question 1 of 5</span>
+                <span class="dots" id="dots"></span>
+              </div>
+              <h2 class="qtext" id="qtext"></h2>
+              <div class="opts" id="opts"></div>
+              <div class="feedback" id="feedback" hidden></div>
+              <div class="quiz-foot">
+                <span class="card-note">Sample quiz · not graded</span>
+                <button class="btn" id="nextBtn" type="button" hidden>Next question</button>
+              </div>
+            </div>
+
+            <div id="quizResult" hidden>
+              <div class="quiz-result">
+                <div class="big serif" id="scoreBig">0/5</div>
+                <div class="sub" id="scoreSub"></div>
+              </div>
+              <div class="quiz-foot" style="justify-content:center">
+                <a class="btn ghost" href="courses.html">Back to courses</a>
+                <a class="btn" href="progress.html">View progress</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="quizData">
+{
+  "questions": [
+    {
+      "q": "Threat of new entry is lowest when:",
+      "options": [
+        "Capital requirements are low and the market is growing",
+        "Incumbents have scale, brand and distribution advantages",
+        "Regulation is light",
+        "Customers can switch suppliers easily"
+      ],
+      "answer": 1,
+      "explain": "Entry barriers are what keep new capacity out. Scale, brand and distribution are the classic durable ones."
+    },
+    {
+      "q": "Rivalry between existing competitors tends to intensify when:",
+      "options": [
+        "Industry growth is slow and fixed costs are high",
+        "Products are strongly differentiated",
+        "There are few competitors of equal size",
+        "Switching costs are high"
+      ],
+      "answer": 0,
+      "explain": "Slow growth pushes firms to take share from each other, and high fixed costs create pressure to fill capacity."
+    },
+    {
+      "q": "Which is a supplier-side force, not a buyer-side one?",
+      "options": [
+        "Price sensitivity of large institutional clients",
+        "Concentration of input providers relative to the industry",
+        "Availability of substitute services",
+        "Customer loyalty programmes"
+      ],
+      "answer": 1,
+      "explain": "Supplier power comes from the structure of the input market: concentration, switching cost for the industry, and the importance of the input."
+    },
+    {
+      "q": "A firm in a structurally unattractive industry can still earn returns by:",
+      "options": [
+        "Waiting for the industry to improve",
+        "Choosing a position where the forces are weakest",
+        "Cutting price below cost",
+        "Copying the market leader's full offer"
+      ],
+      "answer": 1,
+      "explain": "Structure sets the average. Strategy is about finding or creating a position where the pressures are lighter."
+    },
+    {
+      "q": "The most common mistake when applying the framework is:",
+      "options": [
+        "Treating it as a one-off checklist instead of a dynamic analysis",
+        "Using it for a single business unit",
+        "Comparing two industries",
+        "Involving the leadership team"
+      ],
+      "answer": 0,
+      "explain": "Forces move as regulation, technology and capacity change. A snapshot taken once stops being true."
+    }
+  ]
+}
+</script>
+<div class="sample-chip">Preview build · sample data</div>
+<script src="site.js"></script>
+</body>
+</html>
