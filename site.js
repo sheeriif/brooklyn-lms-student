@@ -7,7 +7,7 @@
     var here = location.pathname.split('/').pop() || 'index.html';
     document.querySelectorAll('[data-nav]').forEach(function (a) {
       var targets = (a.getAttribute('data-nav') || '').split(',');
-      if (targets.indexOf(here) !== -1) a.classList.add('active');
+      if (targets.indexOf(here) !== -1) { a.classList.add('active'); a.setAttribute('aria-current','page'); }
     });
   }
 
@@ -25,13 +25,13 @@
       e.preventDefault();
       var num = (document.getElementById('studentNumber') || {}).value || '';
       var pw = (document.getElementById('password') || {}).value || '';
-      if (!num.trim()) return say('Enter your student number to continue.');
-      if (!pw.trim()) return say('Enter your password to continue.');
-      say('Preview build: sign-in is not connected yet. In the next build this will check your student number and password against the school portal and open your courses.');
+      say('Preview build: no real sign-in. Opening the sample student dashboard...');
+      setTimeout(function () { location.href = 'courses.html'; }, 500);
     });
     var g = document.getElementById('googleBtn');
     if (g) g.addEventListener('click', function () {
-      say('Preview build: the Google button is not connected yet. It will accept the Google account registered with the school.');
+      say('Preview build: no real Google sign-in. Opening the sample student dashboard...');
+      setTimeout(function () { location.href = 'courses.html'; }, 500);
     });
   }
 
@@ -80,6 +80,31 @@
         thread.scrollTop = thread.scrollHeight;
       }, 420);
     });
+  }
+
+
+  /* ---------- preview-only buttons ---------- */
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+  function initPreviewButtons() {
+    document.querySelectorAll('.btn[type="button"]').forEach(function (b) {
+      if (/Download/.test(b.textContent)) b.addEventListener('click', function () { toast('Preview only: no real file. In the live system this downloads the PDF.'); });
+    });
+    var play = document.querySelector('.play-btn');
+    if (play) {
+      var bar = document.querySelector('.player .scrub i'), pct = 34, timer = null;
+      var icon = play.innerHTML;
+      play.addEventListener('click', function () {
+        if (timer) { clearInterval(timer); timer = null; play.innerHTML = icon; toast('Paused (sample player)'); return; }
+        play.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>';
+        toast('Playing (sample player, no real video)');
+        timer = setInterval(function () { pct = pct >= 100 ? 0 : pct + 1; if (bar) bar.style.width = pct + '%'; }, 300);
+      });
+    }
   }
 
   /* ---------- quiz engine ---------- */
@@ -171,6 +196,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    initPreviewButtons();
     markActive();
     initLogin();
     initTabs();
