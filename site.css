@@ -463,3 +463,4 @@ html[data-theme=dark] .preview-note{background:#1B2A3F;color:var(--ink-2);border
 
 html[dir=rtl] .controls .time{direction:ltr;unicode-bidi:bidi-override}
 html[dir=rtl] .score,html[dir=rtl] .qrow,html[dir=rtl] .row-item{unicode-bidi:isolate}
+html[data-theme=dark] .part.on{background:#7FA6E6;color:#0A1020}
