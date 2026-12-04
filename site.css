@@ -2,7 +2,7 @@
    Design language: blue-tinted dark navy, crisp white surfaces, restrained crimson accents,
    editorial serif display + neutral sans UI. */
 
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap');
 
 :root{
   --navy-900:#071A33;
@@ -77,7 +77,7 @@ img{max-width:100%;display:block}
 }
 .nav a:hover{background:rgba(255,255,255,.06);color:#fff}
 .nav a.active{background:rgba(255,255,255,.22);color:#fff;font-weight:700;box-shadow:inset 4px 0 0 var(--red)}
-.nav a.active::after{white-space:nowrap;content:'Here';margin-left:auto;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--red);padding:2px 7px;border-radius:99px}
+.nav a.active::after{white-space:nowrap;content:'Here';margin-inline-start:auto;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--red);padding:2px 7px;border-radius:99px}
 .nav a svg{width:17px;height:17px;flex:0 0 17px;opacity:.9}
 
 .sidebar-foot{
@@ -400,3 +400,66 @@ img{max-width:100%;display:block}
 .controls .seek{flex:1;height:5px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;cursor:pointer}
 .controls .seek i{display:block;height:100%;width:34%;background:#c8102e}
 @media(max-width:640px){.controls{gap:6px;padding:8px}.controls .time{font-size:11px}#fsBtn{display:none}.player .caption{bottom:46px}}
+
+/* ---------- language toggle + theme toggle ---------- */
+.lang-toggle,.theme-toggle{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 13px;font:600 12px/1 'Inter','Cairo',sans-serif;cursor:pointer;margin-inline-end:8px;display:inline-flex;align-items:center;gap:6px}
+.lang-toggle:hover,.theme-toggle:hover{border-color:var(--navy-700)}
+.theme-toggle{padding:6px 9px}
+.theme-toggle svg{width:15px;height:15px}
+.floating-tools{position:fixed;top:16px;inset-inline-end:16px;z-index:30;display:flex}
+.floating-tools .lang-toggle,.floating-tools .theme-toggle{margin-inline-end:0;margin-inline-start:8px}
+html[lang=ar] .nav a.active::after{content:'هنا';letter-spacing:0;font-size:11px}
+
+/* ---------- Arabic / RTL ---------- */
+html[dir=rtl] body{font-family:'Cairo','Inter',system-ui,sans-serif;font-size:15px;line-height:1.65}
+html[dir=rtl] *{letter-spacing:0 !important}
+html[dir=rtl] .serif,html[dir=rtl] .page-title,html[dir=rtl] .login-art h1,html[dir=rtl] .login-box h2,html[dir=rtl] .qtext,
+html[dir=rtl] .kpi .value,html[dir=rtl] .cert h3,html[dir=rtl] .course h3,html[dir=rtl] .row-item .pct,html[dir=rtl] .score b,
+html[dir=rtl] .quiz-result .big{font-family:'Noto Naskh Arabic','Cairo',serif;font-weight:700}
+html[dir=rtl] .login-art h1{max-width:none;line-height:1.4}
+html[dir=rtl] .nav a.active{box-shadow:inset -4px 0 0 var(--red)}
+html[dir=rtl] .kpi .ico{right:auto;left:16px}
+html[dir=rtl] .kpi .label{padding-right:0;padding-left:28px}
+html[dir=rtl] .row-item .pct{text-align:left}
+html[dir=rtl] .course .cover .tag{left:auto;right:12px}
+html[dir=rtl] .opt,html[dir=rtl] .teacher-tabs button{text-align:right}
+html[dir=rtl] .sample-chip{right:auto;left:18px}
+html[dir=rtl] .player .controls,html[dir=rtl] .player .caption{direction:ltr}
+html[dir=rtl] .player .caption{text-align:right;direction:rtl}
+html[dir=rtl] .crumbs .sep{transform:scaleX(-1);display:inline-block}
+html[dir=rtl] .tag,html[dir=rtl] .nav a.active::after{text-transform:none}
+
+/* ---------- dark mode ---------- */
+html[data-theme=dark]{
+  --bg:#0A101C;--surface:#121B2C;--ink:#E8EEF8;--ink-2:#C5D0E2;--muted:#9AA8BC;--muted-2:#7F8EA6;
+  --line:#243247;--line-2:#1B2A3F;--navy-700:#7FA6E6;--navy-600:#5E8BD0;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28);
+  color-scheme:dark;
+}
+html[data-theme=dark] .btn.ghost,html[data-theme=dark] .cert,html[data-theme=dark] .course,html[data-theme=dark] .lesson-list,
+html[data-theme=dark] .quiz-card,html[data-theme=dark] .opt,html[data-theme=dark] .login-form,html[data-theme=dark] .field input,
+html[data-theme=dark] .gbtn,html[data-theme=dark] .ask input,html[data-theme=dark] .teacher-tabs button,html[data-theme=dark] .bubble.me,
+html[data-theme=dark] .card,html[data-theme=dark] .kpi,html[data-theme=dark] .topbar{background:var(--surface);color:var(--ink)}
+html[data-theme=dark] .chip,html[data-theme=dark] .part,html[data-theme=dark] .opt .key,html[data-theme=dark] .kpi .ico,
+html[data-theme=dark] .bubble,html[data-theme=dark] .feedback,html[data-theme=dark] .lesson.current,html[data-theme=dark] .teacher-tabs button.on,
+html[data-theme=dark] .bar,html[data-theme=dark] .dot{background:#1B2A3F;color:var(--ink-2)}
+html[data-theme=dark] .btn:not(.ghost):not(.red){background:#2D5A9E;color:#fff}
+html[data-theme=dark] .btn.red{background:var(--red);color:#fff}
+html[data-theme=dark] .bar > i,html[data-theme=dark] .dot.done{background:#7FA6E6}
+html[data-theme=dark] .dot.now{background:#C8102E}
+html[data-theme=dark] .teacher-tabs button.on{border-color:#7FA6E6}
+html[data-theme=dark] .opt:hover{border-color:#7FA6E6}
+html[data-theme=dark] .opt.correct{background:#12301F;border-color:#2B7A4B}
+html[data-theme=dark] .opt.wrong{background:#3A1520;border-color:#8A2A3C}
+html[data-theme=dark] .feedback.ok{background:#12301F;border-color:#2B7A4B}
+html[data-theme=dark] .feedback.no{background:#3A1520;border-color:#8A2A3C}
+html[data-theme=dark] .lesson.locked{opacity:.7}
+html[data-theme=dark] .login-art .wordmark .brand-mark,html[data-theme=dark] .brand-mark{background:#E8EEF8;color:#0A2342}
+html[data-theme=dark] .divider{color:var(--muted)}
+html[data-theme=dark] .toast{background:#E8EEF8;color:#0A1320}
+html[data-theme=dark] .sample-chip{background:rgba(18,27,44,.9);color:#C5D0E2}
+html[data-theme=dark] input::placeholder{color:#7F8EA6}
+html[data-theme=dark] .preview-note{background:#1B2A3F;color:var(--ink-2);border-color:var(--line)}
+
+html[dir=rtl] .controls .time{direction:ltr;unicode-bidi:bidi-override}
+html[dir=rtl] .score,html[dir=rtl] .qrow,html[dir=rtl] .row-item{unicode-bidi:isolate}
