@@ -40,6 +40,6 @@
 </main>
 <div class="sample-chip">Preview build · sample data</div>
 <script src="site.js"></script>
-<script>document.getElementById("resetf").addEventListener("submit",function(e){e.preventDefault();var n=document.getElementById("previewNote");n.textContent="Preview only: no email is sent. Returning to sign in...";n.classList.add("show");setTimeout(function(){location.href="index.html"},1400)});</script>
+<script>document.getElementById("resetf").addEventListener("submit",function(e){e.preventDefault();var n=document.getElementById("previewNote");n.textContent=window.BBS?BBS.t("Preview only: no email is sent. Returning to sign in..."):"Preview only: no email is sent. Returning to sign in...";n.classList.add("show");setTimeout(function(){location.href="index.html"},1400)});</script>
 </body>
 </html>
